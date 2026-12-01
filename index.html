@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrikant Lanjulkar | Full Stack .NET Developer</title>
+<meta name="description" content="Shrikant Lanjulkar — Senior Software Engineer and Full Stack .NET Developer in Pune with 5+ years building C#, ASP.NET Core and Angular applications.">
+<meta property="og:title" content="Shrikant Lanjulkar | Full Stack .NET Developer">
+<meta property="og:description" content="Senior Software Engineer · C# · .NET Core · Angular · SQL · Pune, India">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --bg2:#111a2e; --card:#141f36; --line:#22304d;
+  --text:#e7ecf5; --muted:#93a1bd; --accent:#e3b55b; --accent2:#5fb4c9;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200}
+
+/* background blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.22;z-index:-1;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#2a4a8a;top:-120px;left:-140px}
+.b2{width:420px;height:420px;background:#6b4f1d;bottom:-120px;right:-100px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(80px,60px) scale(1.15)}}
+
+/* nav */
+nav{position:fixed;top:0;width:100%;z-index:100;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(11,18,32,.85);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav-in{max-width:1140px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.logo{font-family:var(--serif);font-size:1.4rem;font-weight:700}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;list-style:none}
+.links a{font-size:.9rem;color:var(--muted);position:relative;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:width .3s}
+.links a:hover,.links a.active{color:var(--text)}
+.links a:hover::after,.links a.active::after{width:100%}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;max-width:1140px;margin:auto;padding:110px 24px 60px;gap:64px}
+.hero-text{flex:1.2}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:.85rem;letter-spacing:.08em}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;margin:14px 0 18px}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.15s;color:var(--accent)}
+@keyframes rise{to{transform:none}}
+.typed{font-family:var(--mono);font-size:1.1rem;color:var(--accent2);min-height:1.8em}
+.typed::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);max-width:540px;margin:18px 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:8px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:var(--accent);color:#1a1405}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px -8px rgba(227,181,91,.6)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);transform:translateY(-3px)}
+.socials{display:flex;gap:18px;margin-top:30px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.socials a:hover{color:var(--accent)}
+
+.hero-photo{flex:.9;display:flex;justify-content:center;opacity:0;animation:fadeIn 1.2s .4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.frame{position:relative;width:min(360px,80vw);aspect-ratio:4/5}
+.frame img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:18px;z-index:2;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);animation:float 6s ease-in-out infinite}
+.frame::before{content:"";position:absolute;inset:-14px;border-radius:24px;padding:2px;background:conic-gradient(from var(--ang),var(--accent),transparent 30%,var(--accent2) 60%,transparent 85%,var(--accent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 8s linear infinite}
+.frame::after{content:"";position:absolute;width:100%;height:100%;border:1px solid var(--accent);border-radius:18px;top:22px;left:22px;opacity:.35;z-index:1}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.badge{position:absolute;z-index:3;background:rgba(20,31,54,.92);border:1px solid var(--line);backdrop-filter:blur(6px);padding:10px 16px;border-radius:12px;font-size:.8rem;box-shadow:0 10px 30px -10px #000}
+.badge b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--accent)}
+.badge.one{bottom:30px;left:-40px;animation:float 5s ease-in-out infinite}
+.badge.two{top:40px;right:-36px;animation:float 5s 1.5s ease-in-out infinite}
+
+/* sections */
+section{max-width:1140px;margin:auto;padding:100px 24px}
+.sec-head{display:flex;align-items:center;gap:18px;margin-bottom:48px}
+.sec-head .num{font-family:var(--mono);color:var(--accent);font-size:1rem}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.sec-head .rule{flex:1;height:1px;background:var(--line);max-width:300px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+.about p{color:var(--muted);margin-bottom:16px}
+.about p strong{color:var(--text);font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-6px);border-color:var(--accent)}
+.stat .n{font-family:var(--serif);font-size:2.4rem;color:var(--accent);line-height:1}
+.stat .l{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.skill-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.skill-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(227,181,91,.12),transparent 40%);opacity:0;transition:opacity .3s}
+.skill-card:hover::before{opacity:1}
+.skill-card:hover{transform:translateY(-6px);border-color:#3a4c72}
+.skill-card h3{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.skill-card h3 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(227,181,91,.12);color:var(--accent);font-family:var(--mono);font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.78rem;padding:6px 11px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:#c4cee2;opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s,border-color .2s,color .2s}
+.in .chip{opacity:1;transform:none}
+.chip:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;width:2px;height:var(--tl,0%);background:linear-gradient(var(--accent),var(--accent2));transition:height .2s linear}
+.timeline::after{content:"";position:absolute;left:8px;top:6px;bottom:0;width:2px;background:var(--line);z-index:-1}
+.job{position:relative;margin-bottom:44px}
+.job::before{content:"";position:absolute;left:-34px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px rgba(227,181,91,.12)}
+.job-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;transition:border-color .3s,transform .3s}
+.job-card:hover{border-color:#3a4c72;transform:translateX(6px)}
+.job-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.job h3{font-family:var(--serif);font-size:1.35rem}
+.job h3 span{color:var(--accent)}
+.date{font-family:var(--mono);font-size:.8rem;color:var(--accent2);background:rgba(95,180,201,.1);padding:4px 10px;border-radius:20px;height:fit-content}
+.proj{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.job ul{list-style:none;color:#c0cadd;font-size:.95rem}
+.job li{position:relative;padding-left:22px;margin-bottom:8px}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tech span{font-family:var(--mono);font-size:.72rem;color:var(--accent2)}
+.tech span:not(:last-child)::after{content:" ·";color:var(--muted)}
+
+/* AI */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.ai{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .3s}
+.ai:hover{transform:translateY(-6px) rotate(-.5deg)}
+.ai .emo{font-size:1.6rem;margin-bottom:10px;display:inline-block;transition:transform .4s}
+.ai:hover .emo{transform:scale(1.25) rotate(-8deg)}
+.ai h4{font-size:1rem;margin-bottom:6px}
+.ai p{font-size:.88rem;color:var(--muted)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.edu-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;border-top:3px solid var(--accent)}
+.edu-card:nth-child(2){border-top-color:var(--accent2)}
+.edu-card h3{font-family:var(--serif);font-size:1.25rem;margin:8px 0 6px}
+.edu-card p{color:var(--muted);font-size:.92rem}
+
+/* contact */
+.contact{text-align:center;max-width:680px}
+.contact h2{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.4rem);margin:12px 0 16px}
+.contact p{color:var(--muted);margin-bottom:34px}
+.contact-list{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.contact-list a{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:12px 18px;border-radius:10px;font-size:.88rem;transition:border-color .2s,transform .2s}
+.contact-list a:hover{border-color:var(--accent);transform:translateY(-3px)}
+footer{text-align:center;padding:30px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-top:1px solid var(--line)}
+
+#toTop{position:fixed;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px)}
+
+@media(max-width:860px){
+  .hero{flex-direction:column-reverse;text-align:center;gap:40px;padding-top:120px}
+  .hero p.lead{margin-inline:auto}
+  .btns,.socials{justify-content:center}
+  .badge.one{left:-10px}.badge.two{right:-10px}
+  .about{grid-template-columns:1fr}
+  .links{position:fixed;top:64px;right:0;flex-direction:column;background:var(--bg2);padding:26px 34px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 0 14px;transform:translateX(110%);transition:transform .35s}
+  .links.open{transform:none}
+  .burger{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.chip,.hero-photo,.hero h1 .ln span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#home" class="logo">SL<span>.</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-text">
+    <div class="eyebrow">// Hello, I'm</div>
+    <h1><span class="ln"><span>Shrikant</span></span><span class="ln"><span>Lanjulkar</span></span></h1>
+    <div class="typed" id="typed"></div>
+    <p class="lead">Full Stack .NET Developer with 5+ years of experience building secure, reliable web applications in C#, ASP.NET Core and Angular. I've built endpoint security products in cyber security, and now I work on hospital management software in healthcare.</p>
+    <div class="btns">
+      <a href="#experience" class="btn primary">View My Work</a>
+      <a href="#contact" class="btn ghost">Get In Touch</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/shrikant-lanjulkar-3a2625187" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:slanjulkar30@gmail.com">Email ↗</a>
+      <span>📍 Pune, India</span>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="frame">
+      <img src="assets/profile.jpg" alt="Portrait of Shrikant Lanjulkar">
+      <div class="badge one"><b>5+</b>Years Experience</div>
+      <div class="badge two"><b>.NET</b>Full Stack</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="sec-head reveal"><span class="num">01.</span><h2>About Me</h2><span class="rule"></span></div>
+  <div class="about">
+    <div class="reveal d1">
+      <p>I'm a <strong>Senior Software Engineer</strong> at Aikya Consulting in Pune. I build full-stack features using <strong>C#, ASP.NET MVC, .NET Core, Entity Framework and Web API</strong> on the back end and <strong>Angular, AngularJS and TypeScript</strong> on the front end, with SQL Server, MySQL and Oracle SQL underneath.</p>
+      <p>At the moment I work on the <strong>medication management module of iMedone NetCare</strong>, a hospital management system, where stability and data accuracy matter most. Before that I spent three and a half years at Biz Secure Lab building <strong>Net Protector's Endpoint Security System</strong> and dealer licensing portal.</p>
+      <p>I work in Agile teams and write unit tests with Jasmine and Karma. I keep code quality high with SonarQube and code reviews, and I use <strong>GitHub Copilot and ChatGPT</strong> every day to ship faster.</p>
+    </div>
+    <div class="stats reveal d2">
+      <div class="stat"><div class="n" data-count="5" data-suffix="+">0</div><div class="l">Years of experience</div></div>
+      <div class="stat"><div class="n" data-count="3">0</div><div class="l">Enterprise products delivered</div></div>
+      <div class="stat"><div class="n" data-count="2">0</div><div class="l">Domains: Cyber Security & Healthcare</div></div>
+      <div class="stat"><div class="n" data-count="30" data-suffix="+">0</div><div class="l">Technologies & tools</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head reveal"><span class="num">02.</span><h2>Technical Skills</h2><span class="rule"></span></div>
+  <div class="skills">
+    <div class="skill-card reveal"><h3><span class="ic">C#</span>Backend / .NET</h3><div class="chips"><span class="chip">C#</span><span class="chip">ASP.NET</span><span class="chip">ASP.NET MVC</span><span class="chip">.NET Core</span><span class="chip">.NET Framework</span><span class="chip">Entity Framework</span><span class="chip">LINQ</span><span class="chip">ADO.NET</span><span class="chip">WCF</span></div></div>
+    <div class="skill-card reveal d1"><h3><span class="ic">&lt;/&gt;</span>Frontend</h3><div class="chips"><span class="chip">Angular</span><span class="chip">AngularJS</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">AJAX</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span></div></div>
+    <div class="skill-card reveal d2"><h3><span class="ic">DB</span>Databases & APIs</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">Oracle SQL</span><span class="chip">REST API</span><span class="chip">ASP.NET Web API</span><span class="chip">MVC Pattern</span><span class="chip">Encryption / Decryption</span></div></div>
+    <div class="skill-card reveal"><h3><span class="ic">✓</span>Testing & Quality</h3><div class="chips"><span class="chip">Unit Testing</span><span class="chip">Jasmine</span><span class="chip">Karma</span><span class="chip">xUnit</span><span class="chip">Moq</span><span class="chip">SonarQube</span><span class="chip">Code Reviews</span><span class="chip">Postman</span></div></div>
+    <div class="skill-card reveal d1"><h3><span class="ic">⚙</span>DevOps & Version Control</h3><div class="chips"><span class="chip">CI/CD</span><span class="chip">GitHub Actions</span><span class="chip">Docker (Basic)</span><span class="chip">Kubernetes (Basic)</span><span class="chip">Git</span><span class="chip">TFS</span><span class="chip">VSTS</span><span class="chip">SVN</span></div></div>
+    <div class="skill-card reveal d2"><h3><span class="ic">AI</span>Agile & AI Tools</h3><div class="chips"><span class="chip">Agile</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Sprint Planning</span><span class="chip">GitHub Copilot</span><span class="chip">ChatGPT</span><span class="chip">Prompt Writing</span><span class="chip">Visual Studio</span><span class="chip">VS Code</span></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-head reveal"><span class="num">03.</span><h2>Experience</h2><span class="rule"></span></div>
+  <div class="timeline" id="timeline">
+    <div class="job reveal"><div class="job-card">
+      <div class="job-top"><h3>Senior Software Engineer <span>@ Aikya Consulting</span></h3><span class="date">01/2025 – Present</span></div>
+      <div class="proj">Client: T-Systems ICT India · Project: iMedone NetCare (Healthcare) · Pune</div>
+      <ul>
+        <li>Build features for the medication management module of a hospital management system, using an AngularJS / TypeScript front end and a C# / .NET Framework 4 back end on Oracle SQL.</li>
+        <li>Implement full-stack components that follow clinical and pharmacy workflows, with a focus on system stability and data accuracy.</li>
+        <li>Fix defects, improve performance and handle production support issues.</li>
+        <li>Write unit tests with Jasmine and Karma, take part in code reviews and use SonarQube to enforce code quality.</li>
+        <li>Use GitHub Copilot for code generation, debugging, refactoring and writing tests.</li>
+      </ul>
+      <div class="tech"><span>AngularJS</span><span>TypeScript</span><span>C#</span><span>.NET 4</span><span>Oracle SQL</span><span>Jasmine</span><span>Karma</span><span>TFS</span><span>SonarQube</span></div>
+    </div></div>
+    <div class="job reveal"><div class="job-card">
+      <div class="job-top"><h3>Software Engineer <span>@ Biz Secure Lab</span></h3><span class="date">06/2023 – 01/2025</span></div>
+      <div class="proj">Product: Net Protector Antivirus · Project: Endpoint Security System (EPS) · Pune</div>
+      <ul>
+        <li>Built the Endpoint Security System, a platform for managing and securing an organisation's devices remotely over the web and LAN.</li>
+        <li>Developed EPS Web for remote access from anywhere and EPS LAN for device control over the local network, using ASP.NET MVC and Web API.</li>
+        <li>Added USB port control and secure device configuration management.</li>
+        <li>Integrated APIs with encryption and decryption to protect data in transit, and used AJAX to keep the interface responsive.</li>
+      </ul>
+      <div class="tech"><span>C#</span><span>ASP.NET MVC</span><span>Web API</span><span>jQuery</span><span>AJAX</span><span>MySQL</span><span>SQL Server</span></div>
+    </div></div>
+    <div class="job reveal"><div class="job-card">
+      <div class="job-top"><h3>Junior Software Engineer <span>@ Biz Secure Lab</span></h3><span class="date">06/2021 – 06/2023</span></div>
+      <div class="proj">Product: Net Protector Antivirus · Project: Dealer Portal Info · Pune</div>
+      <ul>
+        <li>Built a web portal for customer license activation, renewal, reactivation and top-ups.</li>
+        <li>Created Dealer Login features for managing licenses and schemes and tracking performance.</li>
+        <li>Developed the Lab Login module for dealer registration, activation score management and branding customisation.</li>
+        <li>Designed and integrated REST APIs between system components and tested the endpoints in Postman.</li>
+      </ul>
+      <div class="tech"><span>C#</span><span>ASP.NET MVC</span><span>Web API</span><span>Bootstrap</span><span>AJAX</span><span>MySQL</span><span>Postman</span></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="sec-head reveal"><span class="num">04.</span><h2>AI-Assisted Development</h2><span class="rule"></span></div>
+  <div class="ai-grid">
+    <div class="ai reveal"><div class="emo">🤖</div><h4>GitHub Copilot daily</h4><p>Generating code, debugging issues and refactoring existing modules.</p></div>
+    <div class="ai reveal d1"><div class="emo">💡</div><h4>ChatGPT for design</h4><p>API design, SQL query optimisation and working through technical problems.</p></div>
+    <div class="ai reveal d2"><div class="emo">✍️</div><h4>Prompt writing</h4><p>Clear, specific prompts that produce usable output and speed up routine work.</p></div>
+    <div class="ai reveal d3"><div class="emo">📄</div><h4>Docs & reviews</h4><p>Using AI tools for documentation and to support code review.</p></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head reveal"><span class="num">05.</span><h2>Education</h2><span class="rule"></span></div>
+  <div class="edu">
+    <div class="edu-card reveal"><span class="date">06/2018 – 05/2021</span><h3>Master of Computer Application (MCA)</h3><p>IICMR College, Pune University · Pune, India</p></div>
+    <div class="edu-card reveal d1"><span class="date">06/2015 – 05/2018</span><h3>Bachelor of Computer Application (BCA)</h3><p>DCPE, HVPM, Amravati University · Amravati, India</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="reveal">
+    <div class="eyebrow">06. What's next?</div>
+    <h2>Let's Work Together</h2>
+    <p>I'm open to new opportunities and interesting .NET and Angular projects. Whether you have a role, a project or just a question, my inbox is open.</p>
+    <a href="mailto:slanjulkar30@gmail.com" class="btn primary">Say Hello →</a>
+    <div class="contact-list">
+      <a href="mailto:slanjulkar30@gmail.com">✉ slanjulkar30@gmail.com</a>
+      <a href="tel:+917020950663">☎ +91 70209 50663</a>
+      <a href="https://www.linkedin.com/in/shrikant-lanjulkar-3a2625187" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>Designed & built by Shrikant Lanjulkar · © <span id="yr"></span></footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+// typed roles
+const roles=["Full Stack .NET Developer","Senior Software Engineer","C# · ASP.NET Core · Angular","Healthcare & Cyber Security"];
+const el=document.getElementById('typed');let r=0,c=0,del=false;
+(function type(){const w=roles[r];el.textContent=w.slice(0,c);
+  if(!del&&c<w.length){c++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1600)}
+  else if(c>0){c--;setTimeout(type,35)}
+  else{del=false;r=(r+1)%roles.length;setTimeout(type,300)}})();
+
+// reveal on scroll + chip stagger + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  const t=e.target;t.classList.add('in');
+  t.querySelectorAll('.chip').forEach((ch,i)=>ch.style.transitionDelay=(i*45)+'ms');
+  t.querySelectorAll('[data-count]').forEach(n=>{const end=+n.dataset.count,suf=n.dataset.suffix||'';let s=null;
+    const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1);n.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+
+// scroll: nav, progress, timeline fill, active link, back-to-top
+const nav=document.getElementById('nav'),prog=document.getElementById('progress'),tl=document.getElementById('timeline'),toTop=document.getElementById('toTop');
+const secs=[...document.querySelectorAll('section[id]')],navLinks=[...document.querySelectorAll('.links a')];
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  nav.classList.toggle('scrolled',y>40);prog.style.width=(y/h*100)+'%';toTop.classList.toggle('show',y>600);
+  const b=tl.getBoundingClientRect();const pct=Math.max(0,Math.min(1,(innerHeight*.6-b.top)/b.height));tl.style.setProperty('--tl',(pct*100)+'%');
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+// card spotlight follows mouse
+document.querySelectorAll('.skill-card').forEach(card=>card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+// mobile menu
+const burger=document.getElementById('burger'),links=document.getElementById('links');
+burger.onclick=()=>links.classList.toggle('open');
+navLinks.forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
